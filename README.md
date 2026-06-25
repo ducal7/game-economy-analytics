@@ -1,5 +1,8 @@
 # Game Economy Analytics
 
+[![CI](https://github.com/ducal7/game-economy-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/ducal7/game-economy-analytics/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
+
+
 An end-to-end analytics warehouse and dashboard over a **synthetic free-to-play
 game economy** — built to be cloned and run end-to-end with zero paid cloud.
 
