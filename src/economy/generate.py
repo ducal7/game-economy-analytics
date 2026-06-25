@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from pathlib import Path
 
 import duckdb
 import numpy as np
@@ -362,6 +363,11 @@ def generate_tables(cfg: GenConfig) -> dict[str, pd.DataFrame]:
 
 def write_to_duckdb(tables: dict[str, pd.DataFrame], db_path: str) -> None:
     """Persist raw tables into the ``raw`` schema of a DuckDB database."""
+    # Ensure the parent directory exists. On a fresh checkout ``data/`` is
+    # gitignored and absent, so DuckDB would otherwise fail to create the file.
+    parent = Path(db_path).parent
+    if parent != Path(""):
+        parent.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(db_path)
     try:
         con.execute("CREATE SCHEMA IF NOT EXISTS raw;")
