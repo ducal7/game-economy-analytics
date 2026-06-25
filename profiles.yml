@@ -1,0 +1,11 @@
+# dbt profile for the local DuckDB warehouse.
+# No secrets: the database is a local file path relative to the project root.
+# CI and the Makefile set DBT_PROFILES_DIR to the repo root so this file is used.
+game_economy:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "data/economy.duckdb"
+      schema: main
+      threads: 4

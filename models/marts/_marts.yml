@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: mart_retention
+    description: Nx-day retention (D1/D7/D30) by daily signup cohort.
+    columns:
+      - name: cohort_date
+        tests: [not_null, unique]
+      - name: cohort_size
+        tests: [not_null]
+      - name: retention_d1
+        description: D1 retention rate, bounded in [0, 1].
+        tests:
+          - not_null
+          - between_bounds:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: retention_d7
+        tests:
+          - between_bounds:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: retention_d30
+        tests:
+          - between_bounds:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: mart_retention_curve
+    description: Pooled retention curve (day-offset 0..30) over eligible users.
+    columns:
+      - name: day_offset
+        tests: [not_null, unique]
+      - name: retention
+        tests:
+          - not_null
+          - between_bounds:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: mart_signup_cohorts
+    description: Weekly signup cohorts with payer conversion, revenue and ARPU.
+    columns:
+      - name: cohort_week
+        tests: [not_null, unique]
+      - name: cohort_size
+        tests: [not_null]
+      - name: payer_conversion
+        tests:
+          - between_bounds:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: mart_funnel
+    description: Signup -> return -> first purchase -> repeat purchase funnel.
+    columns:
+      - name: stage
+        tests: [not_null, unique]
+      - name: stage_order
+        tests: [not_null, unique]
+      - name: users
+        tests: [not_null]
+      - name: conversion_from_top
+        tests:
+          - between_bounds:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: mart_dau_mau
+    description: Daily active users, trailing-30-day MAU and stickiness.
+    columns:
+      - name: activity_date
+        tests: [not_null, unique]
+      - name: dau
+        tests: [not_null]
+      - name: stickiness
+        tests:
+          - between_bounds:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: mart_economy_daily
+    description: Daily currency sources vs sinks, net flow and circulating float.
+    columns:
+      - name: flow_date
+        tests: [not_null, unique]
+      - name: coins_sourced
+        tests: [not_null]
+      - name: coins_sunk
+        tests: [not_null]

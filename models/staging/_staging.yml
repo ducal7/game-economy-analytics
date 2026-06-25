@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: Cleaned, typed one-row-per-user model with signup cohort keys.
+    columns:
+      - name: user_id
+        tests: [not_null, unique]
+      - name: signup_date
+        tests: [not_null]
+      - name: acquisition_channel
+        tests:
+          - accepted_values:
+              values: [organic, paid_social, paid_search, referral, influencer]
+
+  - name: stg_sessions
+    description: Cleaned one-row-per-session model.
+    columns:
+      - name: session_id
+        tests: [not_null, unique]
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+
+  - name: stg_purchases
+    description: Cleaned one-row-per-purchase model.
+    columns:
+      - name: purchase_id
+        tests: [not_null, unique]
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+      - name: coins_granted
+        tests: [not_null]
+
+  - name: stg_currency_flows
+    description: Cleaned soft-currency ledger with a signed-coins convention.
+    columns:
+      - name: flow_id
+        tests: [not_null, unique]
+      - name: direction
+        tests:
+          - not_null
+          - accepted_values:
+              values: [source, sink]
+      - name: user_id
+        tests:
+          - relationships:
+              to: ref('stg_users')
+              field: user_id

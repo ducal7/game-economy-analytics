@@ -1,0 +1,19 @@
+name: "game_economy"
+version: "1.0.0"
+config-version: 2
+
+profile: "game_economy"
+
+model-paths: ["models"]
+test-paths: ["tests/dbt"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  game_economy:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

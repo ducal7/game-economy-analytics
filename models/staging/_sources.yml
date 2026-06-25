@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Raw synthetic event/transaction tables emitted by the seeded generator
+      (`python -m economy.generate`). Production analog: append-only event
+      streams landed in BigQuery / ClickHouse.
+    schema: raw
+    tables:
+      - name: users
+        description: One row per registered player.
+        columns:
+          - name: user_id
+            tests: [not_null, unique]
+      - name: sessions
+        description: One row per play session.
+        columns:
+          - name: session_id
+            tests: [not_null, unique]
+      - name: purchases
+        description: One row per real-money (USD) purchase.
+        columns:
+          - name: purchase_id
+            tests: [not_null, unique]
+      - name: currency_flows
+        description: One row per in-game soft-currency event (source or sink).
+        columns:
+          - name: flow_id
+            tests: [not_null, unique]

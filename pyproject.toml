@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game-economy-analytics"
+version = "1.0.0"
+description = "Synthetic game-economy analytics warehouse (DuckDB + dbt) with a Streamlit dashboard."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.12"
+authors = [{ name = "Aditya Singh Rathore", email = "adityasinh0707@gmail.com" }]
+keywords = ["analytics", "dbt", "duckdb", "game-economy", "streamlit", "retention"]
+
+dependencies = [
+    "dbt-core==1.11.11",
+    "dbt-duckdb==1.10.1",
+    "duckdb==1.5.4",
+    "streamlit==1.58.0",
+    "pandas==3.0.3",
+    "numpy==2.4.6",
+    "matplotlib==3.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.15.20",
+]
+
+[project.scripts]
+economy-generate = "economy.generate:main"
+economy-plots = "economy.plots:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", "target", "logs", "dbt_packages"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "C4"]
